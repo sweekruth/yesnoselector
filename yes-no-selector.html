@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yes or No Selector</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            background: white;
+            padding: 40px 60px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 15px 50px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .yes-btn {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .yes-btn:hover {
+            background: #45a049;
+        }
+
+        .no-btn {
+            background: #f44336;
+            color: white;
+        }
+
+        .no-btn:hover {
+            background: #da190b;
+        }
+
+        #result {
+            margin-top: 30px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 18px;
+            display: none;
+        }
+
+        #result.yes {
+            background: #e8f5e9;
+            color: #2e7d32;
+            display: block;
+        }
+
+        #result.no {
+            background: #ffebee;
+            color: #c62828;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Make Your Choice</h1>
+        <div class="buttons">
+            <button class="yes-btn" onclick="selectOption('yes')">Yes</button>
+            <button class="no-btn" onclick="selectOption('no')">No</button>
+        </div>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function selectOption(choice) {
+            const result = document.getElementById('result');
+            result.className = '';
+
+            if (choice === 'yes') {
+                result.textContent = 'You selected: Yes';
+                result.classList.add('yes');
+            } else {
+                result.textContent = 'You selected: No';
+                result.classList.add('no');
+            }
+        }
+    </script>
+</body>
+</html>
